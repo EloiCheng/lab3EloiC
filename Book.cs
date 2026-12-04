@@ -2,19 +2,18 @@ namespace Lab3EloiC
 {
     internal class Book
     {
-        // Static field: shared by all Book objects
+
         private static int bookCount = 0;
 
-        // Private field used by the Price property
+
         private double price;
 
-        // Auto-implemented properties (short getter/setter)
+      
         public string Title { get; set; }
         public string Author { get; set; }
         public int Pages { get; set; }
         public bool IsAvailable { get; set; }
 
-        // Full property with getter and setter
         public double Price
         {
             get
@@ -34,7 +33,7 @@ namespace Lab3EloiC
             }
         }
 
-        // Default constructor
+  
         public Book()
         {
             Title = "Unknown";
@@ -45,7 +44,7 @@ namespace Lab3EloiC
             bookCount++;
         }
 
-        // Constructor with parameters
+  
         public Book(string title, string author, int pages, double price)
         {
             Title = title;
@@ -56,7 +55,6 @@ namespace Lab3EloiC
             bookCount++;
         }
 
-        // Method with no parameter and no return value
         public void DisplayInfo()
         {
             Console.WriteLine($"Title: {Title}");
@@ -67,7 +65,7 @@ namespace Lab3EloiC
             Console.WriteLine();
         }
 
-        // Method with a parameter, no return value
+
         public void Borrow(string name)
         {
             if (IsAvailable)
@@ -81,20 +79,19 @@ namespace Lab3EloiC
             }
         }
 
-        // Method with no parameter, no return value
         public void Return()
         {
             IsAvailable = true;
             Console.WriteLine($"{Title} has been returned.");
         }
 
-        // Method with a parameter and a return value
+
         public double GetPriceWithDiscount(double percent)
         {
             return Price - (Price * percent / 100);
         }
 
-        // Static method: called on the class, not on an object
+
         public static int GetBookCount()
         {
             return bookCount;
